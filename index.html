@@ -204,7 +204,7 @@ import {getFirestore,doc,setDoc,collection,addDoc,deleteDoc,onSnapshot,query,ord
 import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 /* GANTI dengan config dari Firebase Console > Project settings > Your apps */
-const firebaseConfig={apiKey:"ISI_API_KEY",authDomain:"PROJECT.firebaseapp.com",projectId:"PROJECT_ID",storageBucket:"PROJECT.appspot.com",messagingSenderId:"000",appId:"ISI_APP_ID"};
+const firebaseConfig={apiKey:"AIzaSyCtd1iekpSJmqXnNQaSq9rURKyLMGLVGDk",authDomain:"hbd-mama-b3e81.firebaseapp.com",projectId:"hbd-mama-b3e81",storageBucket:"hbd-mama-b3e81.firebasestorage.app",messagingSenderId:"259870832483",appId:"1:259870832483:web:edebff28ef9966b294c556"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
 const $=id=>document.getElementById(id),R=Math.random;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
