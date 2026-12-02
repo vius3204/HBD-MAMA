@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Selamat Ulang Tahun, Mama</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -19,7 +19,7 @@ h1,h2,h3,.fr{font-family:'Fraunces',Georgia,serif}
 #bg{z-index:-1}#fx{z-index:90}
 section{max-width:1000px;margin:0 auto;padding:70px 22px}
 button{font:inherit;font-weight:700;border:0;border-radius:99px;padding:13px 28px;background:linear-gradient(120deg,var(--pink),var(--vio));color:#fff;cursor:pointer;box-shadow:0 8px 28px rgba(255,79,163,.4);transition:transform .2s,box-shadow .2s}
-button:hover{transform:translateY(-2px) scale(1.03)}
+@media(hover:hover){button:hover{transform:translateY(-2px) scale(1.03)}}
 button.ghost{background:var(--glass);border:1.5px solid var(--line);box-shadow:none;backdrop-filter:blur(8px)}
 button.del{background:#c4284d;padding:5px 14px;font-size:.8rem;box-shadow:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
@@ -40,12 +40,12 @@ button.del{background:#c4284d;padding:5px 14px;font-size:.8rem;box-shadow:none}
 .open .gift::before{opacity:1}
 @keyframes hop{50%{transform:translateY(-12px) rotate(2deg)}}
 /* hero */
-.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px}
+.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:40px}
 .kick{font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.3rem,4vw,2rem);color:var(--soft)}
-#hName{font-size:clamp(4rem,19vw,12rem);font-weight:800;line-height:.95;letter-spacing:-.03em;margin:6px 0 14px}
+#hName{font-size:min(clamp(3.2rem,24vw,12rem),calc((100vw - 44px)/var(--n,2.5)));font-weight:800;line-height:.95;letter-spacing:-.03em;margin:6px 0 14px}
 .ch{display:inline-block;opacity:0;background:linear-gradient(120deg,var(--gold),var(--pink),var(--vio),var(--cyan),var(--gold));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .02em}
 .go .ch{animation:rise 1s cubic-bezier(.2,.9,.2,1) both,shine 7s linear infinite;animation-delay:calc(var(--i)*70ms),calc(var(--i)*-.5s)}
-.sp{display:inline-block;width:.28em}
+.w{display:inline-block;white-space:nowrap}
 @keyframes rise{from{opacity:0;transform:translateY(.7em) rotate(8deg) scale(.6)}to{opacity:1}}
 @keyframes shine{to{background-position:300% 0}}
 .sub{color:var(--soft);font-size:1.15rem;max-width:520px}
@@ -93,7 +93,7 @@ h2.big{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em;
 .empty{color:var(--soft);padding:20px 0}
 #lb{position:fixed;inset:0;background:rgba(10,2,25,.94);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;padding:20px;z-index:95}
 #lb.on{display:flex}
-#lbi{max-width:100%;max-height:74vh;border-radius:14px;box-shadow:0 0 90px rgba(255,79,163,.4)}
+#lbi{max-width:100%;max-height:68vh;max-height:68svh;border-radius:14px;box-shadow:0 0 90px rgba(255,79,163,.4)}
 #lbc{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;text-align:center}
 /* ucapan */
 .card{background:var(--glass);border:1.5px solid var(--line);backdrop-filter:blur(14px);border-radius:24px;padding:22px}
@@ -106,7 +106,7 @@ label{display:block;margin-top:14px;font-weight:700;font-size:.92rem}
 .row{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 footer{text-align:center;color:var(--soft);font-size:.85rem;padding:30px 20px 60px}
 footer a{color:inherit}
-#mus{position:fixed;top:14px;right:14px;z-index:80;padding:10px 16px;display:none}
+#mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:80;padding:8px 14px;font-size:.85rem;display:none}
 .go #mus{display:block}
 /* admin */
 #adm{display:none;min-height:100vh}
@@ -116,6 +116,30 @@ footer a{color:inherit}
 .pane{display:none}.pane.on{display:block}
 .li{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
 .li img{width:56px;height:56px;object-fit:cover;border-radius:10px}.li div{flex:1;min-width:0;overflow-wrap:anywhere}
+.lbb{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.card,.msg{-webkit-backdrop-filter:blur(14px)}button.ghost{-webkit-backdrop-filter:blur(8px)}#lb{-webkit-backdrop-filter:blur(10px)}
+#mom{overflow-x:clip}
+@media(max-width:700px){
+ body{font-size:16px}
+ .aurora{filter:blur(28px);animation:none}
+ section{padding:48px 18px}
+ .hero{padding-top:64px;padding-bottom:30px}
+ .kick{font-size:1.25rem}
+ .cake{width:210px;margin-top:34px}
+ .candles{padding:0 18px;height:84px}
+ .t1{height:54px}.t2{height:66px}
+ .acts{flex-direction:column;align-items:stretch;width:100%;max-width:320px;margin-top:26px}
+ .acts button{width:100%}
+ .msg{padding:22px 20px;border-radius:22px}
+ .rail{gap:16px;padding:30px 18px 28px}
+ .pc{width:76vw;max-width:300px;height:auto;aspect-ratio:3/4}
+ .pc img{position:absolute;inset:0}
+ .pc span{font-size:1rem}
+ .mq{padding:8px 0}
+ .wishes{margin-top:22px}
+ footer{padding-bottom:40px}
+}
+@media(max-width:380px){.cake{width:190px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch,.rv{opacity:1!important;transform:none!important}}
 </style>
 </head>
@@ -168,7 +192,7 @@ footer a{color:inherit}
   </section>
   <footer>Dibuat dengan sayang untuk Mama. <a href="#admin">Admin</a></footer>
 </main>
-<div id="lb"><img id="lbi" alt=""><p id="lbc"></p><div><button class="ghost" id="lbp">Sebelumnya</button> <button class="ghost" id="lbn">Berikutnya</button> <button id="lbx">Tutup</button></div></div>
+<div id="lb"><img id="lbi" alt=""><p id="lbc"></p><div class="lbb"><button class="ghost" id="lbp">Sebelumnya</button> <button class="ghost" id="lbn">Berikutnya</button> <button id="lbx">Tutup</button></div></div>
 
 <!-- ============ ANTARMUKA ADMIN ============ -->
 <main id="adm"><section>
@@ -206,7 +230,7 @@ import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "htt
 /* GANTI dengan config dari Firebase Console > Project settings > Your apps */
 const firebaseConfig={apiKey:"AIzaSyCtd1iekpSJmqXnNQaSq9rURKyLMGLVGDk",authDomain:"hbd-mama-b3e81.firebaseapp.com",projectId:"hbd-mama-b3e81",storageBucket:"hbd-mama-b3e81.firebasestorage.app",messagingSenderId:"259870832483",appId:"1:259870832483:web:edebff28ef9966b294c556"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-const $=id=>document.getElementById(id),R=Math.random;
+const $=id=>document.getElementById(id),R=Math.random,K=innerWidth<700?.55:1;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL=['#ffc857','#ff4fa3','#4de1d2','#9b8cff'];
 
@@ -218,8 +242,8 @@ $('back').onclick=()=>{location.hash='';location.reload()};
 
 /* ---------- Latar bintang & bokeh ---------- */
 const bg=$('bg'),bx=bg.getContext('2d');let W=0,H=0,mx=0,my=0;
-const stars=Array.from({length:100},()=>({x:R(),y:R(),r:R()*1.4+.3,p:R()*6.28,d:R()*1.5+.4}));
-const bok=Array.from({length:16},()=>({x:R(),y:R(),r:R()*70+30,v:R()*.00007+.00002,c:['255,79,163','255,200,87','77,225,210','123,92,255'][R()*4|0]}));
+const stars=Array.from({length:K<1?50:100},()=>({x:R(),y:R(),r:R()*1.4+.3,p:R()*6.28,d:R()*1.5+.4}));
+const bok=Array.from({length:K<1?7:16},()=>({x:R(),y:R(),r:R()*70+30,v:R()*.00007+.00002,c:['255,79,163','255,200,87','77,225,210','123,92,255'][R()*4|0]}));
 function size(){W=bg.width=$('fx').width=innerWidth;H=bg.height=$('fx').height=innerHeight}
 addEventListener('resize',size);size();
 addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
@@ -240,11 +264,11 @@ function tick(){fc.clearRect(0,0,W,H);
     else{fc.globalCompositeOperation='lighter';fc.strokeStyle=p.c;fc.lineWidth=p.s;fc.lineCap='round';fc.beginPath();fc.moveTo(p.px,p.py);fc.lineTo(p.x,p.y);fc.stroke()}
     return p.y<H+30});
   if(P.length)requestAnimationFrame(tick);else{run=false;fc.clearRect(0,0,W,H)}}
-function burst(x,y){const c=COL[R()*4|0];for(let i=0;i<90;i++){const a=R()*6.283,s=1.5+R()*6;add({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.05,f:.985,l:70+R()*45,c:R()<.3?'#fff':c,s:2.2})}}
+function burst(x,y){const c=COL[R()*4|0];for(let i=0;i<90*K;i++){const a=R()*6.283,s=1.5+R()*6;add({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.05,f:.985,l:70+R()*45,c:R()<.3?'#fff':c,s:2.2})}}
 function finale(){
-  for(let i=0;i<150;i++)add({x:R()*W,y:-20-R()*H*.5,vx:(R()-.5)*3,vy:2+R()*3,g:.02,f:.995,l:420,q:1,s:3+R()*4,r:R()*6,c:COL[R()*4|0]});
+  for(let i=0;i<150*K;i++)add({x:R()*W,y:-20-R()*H*.5,vx:(R()-.5)*3,vy:2+R()*3,g:.02,f:.995,l:420,q:1,s:3+R()*4,r:R()*6,c:COL[R()*4|0]});
   let k=0;const iv=setInterval(()=>{burst(W*(.15+R()*.7),H*(.12+R()*.4));if(++k>14)clearInterval(iv)},320)}
-addEventListener('pointermove',e=>{if(document.body.classList.contains('lock'))return;
+addEventListener('pointermove',e=>{if(document.body.classList.contains('lock')||e.pointerType==='touch')return;
   add({x:e.clientX,y:e.clientY,vx:(R()-.5)*1.6,vy:(R()-.5)*1.6,g:.04,f:.96,l:34,c:COL[R()*4|0],s:2.4})});
 
 /* ---------- Musik (nada Happy Birthday, dibuat langsung di browser) ---------- */
@@ -273,10 +297,10 @@ $('go').onclick=()=>{
 
 /* ---------- Pengaturan ---------- */
 let S={name:'Mama',age:'',sub:'Hari ini, semuanya untuk Mama.',msg:'Terima kasih sudah selalu ada untuk kami. Kami sayang Mama.'};
-const letters=s=>[...s].map((c,i)=>c===' '?'<span class="sp"></span>':`<span class="ch" style="--i:${i}">${esc(c)}</span>`).join('');
+const letters=s=>{let i=0;return s.split(' ').map(w=>`<span class="w">${[...w].map(c=>`<span class="ch" style="--i:${i++}">${esc(c)}</span>`).join('')}</span>`).join(' ')};
 onSnapshot(doc(db,'site','settings'),s=>{
   if(s.exists())S={...S,...s.data()};
-  $('hName').innerHTML=letters(S.name);$('hName').setAttribute('aria-label',S.name);
+  $('hName').innerHTML=letters(S.name);$('hName').style.setProperty('--n',(Math.max(1,...S.name.split(' ').map(w=>w.length))*.62).toFixed(2));$('hName').setAttribute('aria-label',S.name);
   $('hSub').textContent=S.sub;$('gT').textContent='Ada kejutan untuk '+S.name;document.title='Selamat Ulang Tahun, '+S.name;
   $('hAge').hidden=!S.age;$('hA').textContent=S.age;
   $('sn').value=S.name;$('sa').value=S.age;$('ss').value=S.sub;$('sm').value=S.msg;
