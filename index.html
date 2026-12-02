@@ -256,10 +256,13 @@ function play(i,k){if(!mOn||k!==tok)return;const [n,b]=M[i%M.length],d=b*.52,t=m
   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.1,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+d*1.1);o.start(t);o.stop(t+d*1.2);
   setTimeout(()=>play(i+1,k),d*1000+(i%M.length===M.length-1?2500:0))}
 /* Lagu sendiri: taruh file lagu.mp3 di folder yang sama dengan index.html. Kalau tidak ada, dipakai nada bawaan. */
-const audio=new Audio('lagu.mp3');audio.loop=true;audio.preload='auto';audio.volume=.8;
+const LAGU_DROPBOX='https://www.dropbox.com/scl/fi/ajujmpo4k3eduatz35nnu/Jamrud-Selamat-Ulang-Tahun-Official-Lyric-Video-IzvZ0gOXiNA.mp3?rlkey=0ftp0j85uusbzu4jkmdoffqbb&raw=1';
+const audio=new Audio(LAGU_DROPBOX);audio.loop=true;audio.preload='auto';audio.volume=.8;let src2=false;
 function music(on){mOn=on;tok++;$('mus').textContent=on?'♪ Musik nyala':'♪ Musik mati';
   if(!on){audio.pause();return}
-  audio.play().catch(()=>{if(!mOn)return;mAc=mAc||new AudioContext();mAc.resume();play(0,tok)})}
+  audio.play().catch(()=>{if(!mOn)return;
+    if(!src2){src2=true;audio.src='lagu.mp3';return audio.play().catch(()=>{if(mOn){mAc=mAc||new AudioContext();mAc.resume();play(0,tok)}})}
+    mAc=mAc||new AudioContext();mAc.resume();play(0,tok)})}
 $('mus').onclick=()=>music(!mOn);
 
 /* ---------- Gerbang pembuka ---------- */
