@@ -3,6 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff4fa3'/%3E%3Cstop offset='1' stop-color='%237b5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cellipse cx='32' cy='13' rx='4' ry='6' fill='%23ffc857'/%3E%3Crect x='30' y='18' width='4' height='10' rx='1' fill='%23fff'/%3E%3Crect x='14' y='28' width='36' height='12' rx='4' fill='%23fff'/%3E%3Crect x='9' y='40' width='46' height='14' rx='5' fill='%23ffc857'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#12062b">
+<meta name="description" content="Ada kejutan ulang tahun untuk Mama. Ketuk untuk membuka.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Selamat Ulang Tahun, Mama 🎂">
+<meta property="og:description" content="Ada kejutan untuk Mama. Ketuk untuk membuka.">
+<!-- Gambar pratinjau saat link dikirim: upload preview.jpg (1200x630) ke repo, lalu hapus tanda komentar dan ganti alamatnya
+<meta property="og:image" content="https://USERNAME.github.io/NAMA-REPO/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+-->
 <title>Selamat Ulang Tahun, Mama</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500;1,9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -77,7 +88,7 @@ button.del{background:#c4284d;padding:5px 14px;font-size:.8rem;box-shadow:none}
 .scroll{margin-top:30px;color:var(--soft);animation:hop 2s ease-in-out infinite;font-size:.9rem}
 /* marquee */
 .mq{display:flex;overflow:hidden;border-block:1px solid var(--line);padding:12px 0;background:rgba(255,255,255,.03)}
-.mq div{flex:none;white-space:nowrap;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.8rem,6vw,3.4rem);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);animation:mq 38s linear infinite}
+.mq div{flex:none;will-change:transform;white-space:nowrap;font-family:'Fraunces',serif;font-style:italic;font-size:clamp(1.8rem,6vw,3.4rem);color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.55);animation:mq 38s linear infinite}
 @keyframes mq{to{transform:translateX(-100%)}}
 /* judul seksi */
 h2.big{font-size:clamp(2.2rem,7vw,4.2rem);font-weight:800;letter-spacing:-.02em;background:linear-gradient(100deg,var(--gold),var(--pink) 60%,var(--vio));-webkit-background-clip:text;background-clip:text;color:transparent;max-width:14em}
@@ -138,6 +149,19 @@ footer a{color:inherit}
  .mq{padding:8px 0}
  .wishes{margin-top:22px}
  footer{padding-bottom:40px}
+}
+@media(max-width:700px){
+ .aurora{inset:0;filter:none}
+ .go .ch{animation:rise 1s cubic-bezier(.2,.9,.2,1) both;animation-delay:calc(var(--i)*70ms);background-position:calc(var(--i)*35%) 0}
+ .card,.msg,button.ghost,#lb{backdrop-filter:none;-webkit-backdrop-filter:none}
+ .card,.msg{background:rgba(44,18,76,.78)}
+ button.ghost{background:rgba(255,255,255,.14)}
+ #lb{background:rgba(10,2,25,.97)}
+ .cake{animation:none}
+ .pc{box-shadow:0 8px 20px rgba(0,0,0,.4);transition:none}
+ .pt{box-shadow:0 10px 20px rgba(0,0,0,.5)}
+ .fl{box-shadow:0 0 12px 4px rgba(255,200,87,.5)}
+ button{box-shadow:0 4px 14px rgba(255,79,163,.35)}
 }
 @media(max-width:380px){.cake{width:190px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.ch,.rv{opacity:1!important;transform:none!important}}
@@ -230,7 +254,7 @@ import {getAuth,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "htt
 /* GANTI dengan config dari Firebase Console > Project settings > Your apps */
 const firebaseConfig={apiKey:"AIzaSyCtd1iekpSJmqXnNQaSq9rURKyLMGLVGDk",authDomain:"hbd-mama-b3e81.firebaseapp.com",projectId:"hbd-mama-b3e81",storageBucket:"hbd-mama-b3e81.firebasestorage.app",messagingSenderId:"259870832483",appId:"1:259870832483:web:edebff28ef9966b294c556"};
 const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);
-const $=id=>document.getElementById(id),R=Math.random,K=innerWidth<700?.55:1;
+const $=id=>document.getElementById(id),R=Math.random,K=innerWidth<700?.4:1,MOB=K<1;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const COL=['#ffc857','#ff4fa3','#4de1d2','#9b8cff'];
 
@@ -245,14 +269,15 @@ const bg=$('bg'),bx=bg.getContext('2d');let W=0,H=0,mx=0,my=0;
 const stars=Array.from({length:K<1?50:100},()=>({x:R(),y:R(),r:R()*1.4+.3,p:R()*6.28,d:R()*1.5+.4}));
 const bok=Array.from({length:K<1?7:16},()=>({x:R(),y:R(),r:R()*70+30,v:R()*.00007+.00002,c:['255,79,163','255,200,87','77,225,210','123,92,255'][R()*4|0]}));
 function size(){W=bg.width=$('fx').width=innerWidth;H=bg.height=$('fx').height=innerHeight}
-addEventListener('resize',size);size();
+size();addEventListener('resize',()=>{if(MOB&&innerWidth===W)return;size();if(MOB)loop(0)});
 addEventListener('pointermove',e=>{mx=e.clientX/W-.5;my=e.clientY/H-.5});
 let last=0;
-(function loop(t){const dt=t-last;last=t;bx.clearRect(0,0,W,H);
+function loop(t){const dt=t-last;last=t;bx.clearRect(0,0,W,H);
   bok.forEach(o=>{o.y-=o.v*dt;if(o.y<-.2)o.y=1.2;const x=o.x*W-mx*o.r,y=o.y*H-my*o.r,g=bx.createRadialGradient(x,y,0,x,y,o.r);
     g.addColorStop(0,`rgba(${o.c},.22)`);g.addColorStop(1,`rgba(${o.c},0)`);bx.fillStyle=g;bx.beginPath();bx.arc(x,y,o.r,0,6.3);bx.fill()});
   stars.forEach(s=>{bx.globalAlpha=.25+.75*Math.abs(Math.sin(t/1000*s.d+s.p));bx.fillStyle='#fff';bx.beginPath();bx.arc(s.x*W-mx*s.r*14,s.y*H-my*s.r*14,s.r,0,6.3);bx.fill()});
-  bx.globalAlpha=1;requestAnimationFrame(loop)})(0);
+  bx.globalAlpha=1;if(!MOB)requestAnimationFrame(loop)}
+loop(0);
 
 /* ---------- Mesin kembang api, confetti & kilau ---------- */
 const fc=$('fx').getContext('2d');let P=[],run=false;
@@ -261,13 +286,13 @@ function tick(){fc.clearRect(0,0,W,H);
   P=P.filter(p=>{if(--p.l<=0)return false;p.px=p.x;p.py=p.y;p.vy+=p.g;p.vx*=p.f;p.vy*=p.f;p.x+=p.vx;p.y+=p.vy;
     fc.globalAlpha=Math.min(1,p.l/p.m*1.8);
     if(p.q){fc.globalCompositeOperation='source-over';fc.save();fc.translate(p.x,p.y);fc.rotate(p.r+=.12);fc.fillStyle=p.c;fc.fillRect(-p.s,-p.s/2,p.s*2,p.s);fc.restore()}
-    else{fc.globalCompositeOperation='lighter';fc.strokeStyle=p.c;fc.lineWidth=p.s;fc.lineCap='round';fc.beginPath();fc.moveTo(p.px,p.py);fc.lineTo(p.x,p.y);fc.stroke()}
+    else{fc.globalCompositeOperation=MOB?'source-over':'lighter';fc.strokeStyle=p.c;fc.lineWidth=p.s;fc.lineCap='round';fc.beginPath();fc.moveTo(p.px,p.py);fc.lineTo(p.x,p.y);fc.stroke()}
     return p.y<H+30});
   if(P.length)requestAnimationFrame(tick);else{run=false;fc.clearRect(0,0,W,H)}}
 function burst(x,y){const c=COL[R()*4|0];for(let i=0;i<90*K;i++){const a=R()*6.283,s=1.5+R()*6;add({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,g:.05,f:.985,l:70+R()*45,c:R()<.3?'#fff':c,s:2.2})}}
 function finale(){
   for(let i=0;i<150*K;i++)add({x:R()*W,y:-20-R()*H*.5,vx:(R()-.5)*3,vy:2+R()*3,g:.02,f:.995,l:420,q:1,s:3+R()*4,r:R()*6,c:COL[R()*4|0]});
-  let k=0;const iv=setInterval(()=>{burst(W*(.15+R()*.7),H*(.12+R()*.4));if(++k>14)clearInterval(iv)},320)}
+  let k=0;const iv=setInterval(()=>{burst(W*(.15+R()*.7),H*(.12+R()*.4));if(++k>(MOB?7:14))clearInterval(iv)},320)}
 addEventListener('pointermove',e=>{if(document.body.classList.contains('lock')||e.pointerType==='touch')return;
   add({x:e.clientX,y:e.clientY,vx:(R()-.5)*1.6,vy:(R()-.5)*1.6,g:.04,f:.96,l:34,c:COL[R()*4|0],s:2.4})});
 
@@ -331,7 +356,7 @@ $('bMic').onclick=async()=>{
 let photos=[],cur=0;
 onSnapshot(query(collection(db,'photos'),orderBy('createdAt','desc')),s=>{
   photos=s.docs.map(d=>({id:d.id,...d.data()}));
-  $('gal').innerHTML=photos.length?photos.map((p,i)=>`<button class="pc" data-i="${i}"><img src="${p.src}" alt="${esc(p.caption||'Foto kenangan')}" loading="lazy"><span>${esc(p.caption)}</span></button>`).join(''):'<p class="empty" style="padding-left:22px">Foto akan muncul di sini.</p>';
+  $('gal').innerHTML=photos.length?photos.map((p,i)=>`<button class="pc" data-i="${i}"><img src="${p.src}" alt="${esc(p.caption||'Foto kenangan')}" loading="lazy" decoding="async"><span>${esc(p.caption)}</span></button>`).join(''):'<p class="empty" style="padding-left:22px">Foto akan muncul di sini.</p>';
   $('pl').innerHTML=photos.map(p=>`<div class="li"><img src="${p.src}" alt=""><div>${esc(p.caption)||'<i>tanpa keterangan</i>'}</div><button class="del" data-del="${p.id}">Hapus</button></div>`).join('')||'<p class="empty">Belum ada foto.</p>'});
 $('gal').addEventListener('pointermove',e=>{const c=e.target.closest('.pc');if(!c||e.pointerType==='touch')return;const r=c.getBoundingClientRect();
   c.style.transform=`rotateY(${((e.clientX-r.left)/r.width-.5)*22}deg) rotateX(${-((e.clientY-r.top)/r.height-.5)*22}deg) scale(1.06)`});
